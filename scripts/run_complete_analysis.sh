@@ -1,11 +1,12 @@
 #!/bin/bash
-# Complete analysis pipeline for all three datasets
-# This script runs:
-#   1. Bootstrap analyses for Yearbooks, DEW Faces, and DEW Person
-#   2. Comparative trend analysis
-#   3. Comparative temporal evolution plots
+# End-to-end analysis pipeline (Sections 4, 5, and 6 of the paper).
+# Must be run from the repository root: bash scripts/run_complete_analysis.sh
 
 set -e  # Exit on error
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+YB="$REPO_ROOT/src/yearbook_analysis"
+DEW="$REPO_ROOT/src/dew_analysis"
+cd "$REPO_ROOT"
 
 echo "============================================================"
 echo "COMPLETE GENDER BIAS ANALYSIS PIPELINE"
@@ -34,7 +35,7 @@ echo "============================================================"
 echo "STEP 1/5: Bootstrap Analysis - Yearbooks Dataset"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 eval_yearbook_bootstrap_analysis.py 2>&1 | tee results/yearbooks/analysis_log.txt
+python3 "$YB/eval_yearbook_bootstrap_analysis.py" 2>&1 | tee results/yearbooks/analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ Yearbooks analysis completed in ${ELAPSED}s"
@@ -44,7 +45,7 @@ echo "============================================================"
 echo "STEP 2/5: Bootstrap Analysis - DEW Faces Dataset"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 eval_dew_faces_bootstrap_analysis.py 2>&1 | tee results/dew_faces/analysis_log.txt
+python3 "$DEW/eval_dew_faces_bootstrap_analysis.py" 2>&1 | tee results/dew_faces/analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ DEW Faces analysis completed in ${ELAPSED}s"
@@ -54,7 +55,7 @@ echo "============================================================"
 echo "STEP 3/5: Bootstrap Analysis - DEW Person Dataset"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 eval_dew_person_bootstrap_analysis.py 2>&1 | tee results/dew_person/analysis_log.txt
+python3 "$DEW/eval_dew_person_bootstrap_analysis.py" 2>&1 | tee results/dew_person/analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ DEW Person analysis completed in ${ELAPSED}s"
@@ -67,7 +68,7 @@ echo "============================================================"
 echo "STEP 4/5: Comparative Trend Analysis"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 analyze_comparative_trends.py 2>&1 | tee results/comparison/comparative_analysis_log.txt
+python3 "$DEW/analyze_comparative_trends.py" 2>&1 | tee results/comparison/comparative_analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ Comparative trend analysis completed in ${ELAPSED}s"
@@ -80,7 +81,7 @@ echo "============================================================"
 echo "STEP 5/6: Comparative Temporal Evolution Plots"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 plot_comparative_temporal_evolution.py 2>&1 | tee -a results/comparison/comparative_analysis_log.txt
+python3 "$DEW/plot_comparative_temporal_evolution.py" 2>&1 | tee -a results/comparison/comparative_analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ Comparative plots completed in ${ELAPSED}s"
@@ -90,7 +91,7 @@ echo "============================================================"
 echo "STEP 6/6: Top Shifting Words Comparison Plots"
 echo "============================================================"
 START_TIME=$(date +%s)
-python3 plot_comparative_top_shifting_words.py 2>&1 | tee -a results/comparison/comparative_analysis_log.txt
+python3 "$DEW/plot_comparative_top_shifting_words.py" 2>&1 | tee -a results/comparison/comparative_analysis_log.txt
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 echo "✔ Top shifting words plots completed in ${ELAPSED}s"

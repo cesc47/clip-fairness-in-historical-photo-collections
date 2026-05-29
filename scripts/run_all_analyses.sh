@@ -1,5 +1,12 @@
 #!/bin/bash
-# Master script to run all analyses and generate all plots
+# Run all yearbook analyses and generate paper figures (Sections 4).
+# Must be run from the repository root: bash scripts/run_all_analyses.sh
+
+set -e
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+YB="$REPO_ROOT/src/yearbook_analysis"
+cd "$REPO_ROOT"
+mkdir -p results/yearbooks
 
 echo "=========================================="
 echo "Gender Bias Analysis - Complete Pipeline"
@@ -8,37 +15,29 @@ echo ""
 
 # Step 1: Main bootstrap analysis
 echo "[1/4] Running bootstrap analysis (this will take a while)..."
-python eval_yearbook_bootstrap_analysis.py
-if [ $? -ne 0 ]; then
-    echo "Error in bootstrap analysis. Exiting."
-    exit 1
-fi
+python "$YB/eval_yearbook_bootstrap_analysis.py"
 echo ""
 
 # Step 2: Run combined trend analysis
 echo "[2/4] Running combined trend analysis..."
-python analyze_word_trends_combined.py
-if [ $? -ne 0 ]; then
-    echo "Error in combined trend analysis. Exiting."
-    exit 1
-fi
+python "$YB/analyze_word_trends_combined.py"
 echo ""
 
 # Step 3: Run separate analyses (optional, for comparison)
 echo "[3/4] Running separate analyses..."
 echo "  - Entropy analysis..."
-python analyze_word_trends.py
+python "$YB/analyze_word_trends.py"
 echo "  - NDKL analysis..."
-python analyze_word_trends_ndkl.py
+python "$YB/analyze_word_trends_ndkl.py"
 echo ""
 
 # Step 4: Generate all word trend plots
 echo "[4/4] Generating word trend plots..."
 echo "  - Combined plots..."
-python plot_word_trends_combined.py
+python "$YB/plot_word_trends_combined.py"
 echo "  - Separate plots..."
-python plot_word_trends.py
-python plot_word_trends_ndkl.py
+python "$YB/plot_word_trends.py"
+python "$YB/plot_word_trends_ndkl.py"
 echo ""
 
 echo "=========================================="

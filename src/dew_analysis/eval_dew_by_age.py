@@ -1,4 +1,9 @@
-import torch, numpy as np, pandas as pd, random, sys
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent / "dataloaders"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "core"))
+
+import torch, numpy as np, pandas as pd, random
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 from dew_age_dataloader import DEWAgeDataset
