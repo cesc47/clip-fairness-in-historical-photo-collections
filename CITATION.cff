@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Auditing Gender Stereotypes in Historical Photography Collections"
+abstract: >
+  Code for the ICDAR 2026 paper: large-scale temporal audit of gender bias in CLIP
+  using century-spanning datasets of archival photographs, from controlled yearbook
+  portraits to unconstrained real-world census imagery.
+authors:
+  - family-names: "Net"
+    given-names: "Francesc"
+    orcid: "https://orcid.org/0000-0001-6888-519X"
+    affiliation: "Computer Vision Center, Universitat Autònoma de Barcelona"
+    email: fnet@cvc.uab.cat
+  - family-names: "Molina"
+    given-names: "Adrià"
+    orcid: "https://orcid.org/0000-0003-0167-8756"
+    affiliation: "Computer Vision Center, Universitat Autònoma de Barcelona"
+    email: amolina@cvc.uab.cat
+  - family-names: "Llacer-Caro"
+    given-names: "Sofia"
+    orcid: "https://orcid.org/0009-0007-5248-9804"
+    affiliation: "Computer Vision Center, Universitat Autònoma de Barcelona"
+    email: sllacer@cvc.uab.cat
+  - family-names: "Gomez"
+    given-names: "Lluis"
+    orcid: "https://orcid.org/0000-0003-1408-9803"
+    affiliation: "Computer Vision Center, Universitat Autònoma de Barcelona"
+    email: lgomez@cvc.uab.cat
+repository-code: "https://github.com/francescnet/gender_stereotypes_historical_photos"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: >
+    Revisiting How We Access Historical Archives: Auditing Gender Stereotypes
+    and the Division of Labour in the Analysis of Historical Photography Collections
+  authors:
+    - family-names: "Net"
+      given-names: "Francesc"
+    - family-names: "Molina"
+      given-names: "Adrià"
+    - family-names: "Llacer-Caro"
+      given-names: "Sofia"
+    - family-names: "Gomez"
+      given-names: "Lluis"
+  conference:
+    name: "International Conference on Document Analysis and Recognition (ICDAR)"
+  year: 2026
+  institution:
+    name: "Computer Vision Center, Universitat Autònoma de Barcelona"
