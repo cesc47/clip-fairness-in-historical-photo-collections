@@ -308,19 +308,7 @@ Aligning So-B-IT occupation terms with US Census categories requires a fuzzy mat
 
 The table below summarises the full correspondence between the two sources, including non-matched subsets and their reasons for exclusion.
 
-| Subset | Count | % of So-B-IT | % of Census | Description |
-|--------|------:|-------------:|------------:|-------------|
-| **So-B-IT taxonomy** | 166 | 100 | — | Contemporary bias taxonomy occupation terms |
-| **Census historical** | 282 | — | 100 | US Census occupation categories (1940–1990) |
-| **Matched terms** | **31** | **18.7** | **11.0** | Traditional occupations with historical data: nurse, doctor, teacher, architect, artist, actor, engineer, secretary, carpenter, accountant, journalist, lawyer, librarian, photographer, bartender, cook, baker, dentist, pharmacist, pilot, priest… |
-| *So-B-IT only — Modern roles* | 18 | 10.8 | — | Post-1990: software developer, web designer, TV presenter, flight attendant |
-| *So-B-IT only — Specialized* | 30 | 18.1 | — | Sports (7), professionals (15), edu/medical (8) |
-| *So-B-IT only — Other* | 87 | 52.4 | — | Creative, military, management, blue collar |
-| **So-B-IT non-match subtotal** | **135** | **81.3** | — | *Temporal mismatch, granularity differences* |
-| *Census only — Granular* | 115 | — | 40.8 | Subcategories (80), specific trades (35) |
-| *Census only — Statistical* | 70 | — | 24.8 | Aggregated categories (45), compounds (25) |
-| *Census only — Historical/Other* | 66 | — | 23.4 | Obsolete jobs (5), apprentices (8), other (53) |
-| **Census non-match subtotal** | **251** | — | **89.0** | *Over-specification, statistical aggregation* |
+![Comparison of So-B-IT occupation taxonomy and US Census categories](assets/sobit_census_comparison.png)
 
 The 81.3% non-match rate is methodologically expected: the 31-term intersection represents the subset of traditional occupations that appear in both the bias taxonomy and the historical labour record, enabling the longitudinal comparisons in Section 5 of the paper.
 
