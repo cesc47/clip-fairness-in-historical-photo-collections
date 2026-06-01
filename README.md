@@ -211,7 +211,6 @@ python src/census_alignment/census_comparison_improved.py \
 | Figure | Script | Output |
 |--------|--------|--------|
 | Fig. 5 — Occupation trends 1940–1990 | `census_visualizations_corrected.py` | `selected_occupations_comparison.pdf` |
-| Fig. 6 — Temporal slope alignment | `census_visualizations_corrected.py` | `slope_slope.pdf` |
 
 ---
 
@@ -250,7 +249,6 @@ python src/dew_analysis/analyze_comparative_trends.py \
 | Figure | Script | Output |
 |--------|--------|--------|
 | Fig. 7 — Dataset sample grid | `create_combined_dataset_figure_compact.py` | `combined_datasets_samples_compact_2.pdf` |
-| Fig. 8 — NDKL heatmaps (Appearance, Healthcare) | `analyze_age_comparisons.py` | `heatmap_appearance.png`, `heatmap_healthcare.png` |
 | Fig. 9 — Comparative temporal trends | `plot_comparative_temporal_evolution.py` | `comparative_trends_combined.pdf`, `comparative_slope_distributions.pdf` |
 
 ```bash
